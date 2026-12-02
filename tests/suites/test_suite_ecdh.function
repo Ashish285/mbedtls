@@ -62,6 +62,25 @@ exit:
 }
 /* END_CASE */
 
+/* BEGIN_CASE depends_on:MBEDTLS_ECP_RESTARTABLE */
+void ecdh_free_resets_fields()
+{
+    mbedtls_ecdh_context ctx;
+    mbedtls_ecdh_init(&ctx);
+
+    /* No setter or getters for these fields, so access them directly. */
+    mbedtls_ecdh_enable_restart(&ctx);
+    ctx.point_format = MBEDTLS_ECP_PF_COMPRESSED;
+
+    mbedtls_ecdh_free(&ctx);
+    TEST_EQUAL(ctx.point_format, MBEDTLS_ECP_PF_UNCOMPRESSED);
+    TEST_EQUAL(ctx.restart_enabled, 0);
+
+exit:
+    mbedtls_ecdh_free(&ctx);
+}
+/* END_CASE */
+
 /* BEGIN_CASE */
 void ecdh_primitive_random(int id)
 {

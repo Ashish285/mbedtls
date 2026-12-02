@@ -1,6 +1,9 @@
 ECDH - Invalid parameters
 ecdh_invalid_param:
 
+ECDH free resets point format and restart flag
+ecdh_free_resets_fields:
+
 ECDH primitive random #1
 depends_on:MBEDTLS_ECP_DP_SECP192R1_ENABLED
 ecdh_primitive_random:MBEDTLS_ECP_DP_SECP192R1
