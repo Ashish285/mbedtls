@@ -452,6 +452,9 @@ size_t mbedtls_rsa_get_len(const mbedtls_rsa_context *ctx);
  * \note           mbedtls_rsa_init() must be called before this function,
  *                 to set up the RSA context.
  *
+ * \note           On failure, the context is freed. Call mbedtls_rsa_init()
+ *                 and mbedtls_rsa_set_padding() again before reusing it.
+ *
  * \param ctx      The initialized RSA context used to hold the key.
  * \param f_rng    The RNG function to be used for key generation.
  *                 This is mandatory and must not be \c NULL.

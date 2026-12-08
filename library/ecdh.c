@@ -264,9 +264,14 @@ void mbedtls_ecdh_free(mbedtls_ecdh_context *ctx)
             break;
     }
 
-    ctx->point_format = MBEDTLS_ECP_PF_UNCOMPRESSED;
     ctx->var = MBEDTLS_ECDH_VARIANT_NONE;
     ctx->grp_id = MBEDTLS_ECP_DP_NONE;
+#endif
+
+    /* Reset the fields shared by both layouts to their init values. */
+    ctx->point_format = MBEDTLS_ECP_PF_UNCOMPRESSED;
+#if defined(MBEDTLS_ECP_RESTARTABLE)
+    ctx->restart_enabled = 0;
 #endif
 }
 

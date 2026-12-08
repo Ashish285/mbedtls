@@ -1,0 +1,4 @@
+Bugfix
+   * Fix mbedtls_rsa_free(), mbedtls_ecjpake_free() and mbedtls_ecdh_free()
+     leaving some non-secret fields set, such as the RSA key length.
+     Part of #2024.
